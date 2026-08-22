@@ -36,6 +36,6 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', time: new Date().toISOString() });
 });
 
-app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
 
-app.use('/api/habits', habitRoutes);
+app.use('/habits', habitRoutes);
