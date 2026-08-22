@@ -67,7 +67,8 @@ export const getHabits = async (req, res) => {
       return {
         ...habit,
         currentStreak,
-        longestStreak
+        longestStreak,
+        completedDates: dates // Exposes the raw history to power the frontend date picker & progress bar
       };
     });
 
@@ -77,7 +78,6 @@ export const getHabits = async (req, res) => {
     res.status(500).json({ message: 'Server Error', error: error.message });
   }
 };
-
 
 export const createHabit = async (req, res) => {
   try {
